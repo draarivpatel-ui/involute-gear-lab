@@ -69,7 +69,7 @@
 
     const positions = view.memberPositions(core, p, cx, cy, scale, angles.carrier);
     for (const pos of positions) {
-      view.drawGear(ctx, planetOutline, pos[0], pos[1], scale, angles.planet + pos[2], '#b879d8', '#e5bcff');
+      view.drawGear(ctx, planetOutline, pos[0], pos[1], scale, angles.planet + Math.PI / p.planetTeeth, '#b879d8', '#e5bcff');
     }
 
     ctx.fillStyle = '#edf4ff';

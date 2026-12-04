@@ -215,6 +215,7 @@
     const max = [-Infinity, -Infinity, -Infinity];
     let signedVolume = 0;
     const edges = new Map();
+    const directedEdges = new Map();
     let degenerate = 0;
     for (const t of triangles) {
       for (const v of [t.a, t.b, t.c]) {
@@ -232,6 +233,8 @@
         const y = keys[(e + 1) % 3];
         const key = x < y ? x + '|' + y : y + '|' + x;
         edges.set(key, (edges.get(key) || 0) + 1);
+        const directedKey = x + '|' + y;
+        directedEdges.set(directedKey, (directedEdges.get(directedKey) || 0) + 1);
       }
     }
     let openEdges = 0;
@@ -240,14 +243,21 @@
       if (count !== 2) openEdges++;
       if (count > 2) overusedEdges++;
     }
+    let orientationMismatches = 0;
+    for (const [key, count] of directedEdges.entries()) {
+      const parts = key.split('|');
+      const reverse = parts[1] + '|' + parts[0];
+      if (count !== 1 || !directedEdges.has(reverse)) orientationMismatches++;
+    }
     return {
       triangleCount: triangles.length,
       bbox: { min, max, size: [max[0] - min[0], max[1] - min[1], max[2] - min[2]] },
       signedVolume,
       positiveVolume: signedVolume > 0,
-      watertight: openEdges === 0,
+      watertight: openEdges === 0 && orientationMismatches === 0,
       openEdges,
       overusedEdges,
+      orientationMismatches,
       degenerateTriangles: degenerate,
       edgeCount: edges.size
     };
