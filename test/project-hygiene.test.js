@@ -21,6 +21,14 @@ test('offline web studio references no CDN or network URL', () => {
   }
 });
 
+test('OpenSCAD involute equations use degree-corrected half-angle constants', () => {
+  const scad = fs.readFileSync(path.join(root, 'openscad', 'involute_gear_lib.scad'), 'utf8');
+  assert.match(scad, /90\/z \+ 2\*profile_shift/);
+  assert.match(scad, /90\/z - invdeg\(pressure_angle\)/);
+  assert.match(scad, /backlash\*90\/\(PI\*rp\)/);
+  assert.doesNotMatch(scad, /180\/z [+-] (2\*profile_shift|invdeg)/);
+});
+
 test('Instructables draft has no hardcoded machine paths or fabricated print claims', () => {
   const guide = fs.readFileSync(path.join(root, 'INSTRUCTABLES_GUIDE.md'), 'utf8');
   assert.doesNotMatch(guide, /[A-Z]:\\\\/);

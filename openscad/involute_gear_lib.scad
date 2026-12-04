@@ -29,7 +29,7 @@ function smooth01(x) = x*x*(3-2*x);
 // term thins the tooth at the pitch circle by the selected FDM clearance.
 function involute_half_angle(r,z) =
   let(rp=pitch_radius(z), rb=base_radius(z), start=max(rb,root_radius(z)), rr=max(r,start))
-  180/z + 2*profile_shift*tan(pressure_angle)*180/(PI*z) + invdeg(pressure_angle) - (rr > rb ? invdeg(acos(rb/rr)) : 0) - backlash*180/(PI*rp);
+  90/z + 2*profile_shift*tan(pressure_angle)*180/(PI*z) + invdeg(pressure_angle) - (rr > rb ? invdeg(acos(rb/rr)) : 0) - backlash*90/(PI*rp);
 
 function involute_flank(z,r0,r1,n,sgn) =
   [ for(i=[0:n]) let(r=r0+(r1-r0)*i/n) polar(r,sgn*involute_half_angle(r,z)) ];
@@ -67,7 +67,7 @@ module external_involute_gear(z,thickness=gear_thickness) {
 // deterministic bisection inversion of the monotonic half-angle equation.
 function internal_half_angle(r,z) =
   let(rp=pitch_radius(z),rb=base_radius(z))
-  180/z - invdeg(pressure_angle) + invdeg(acos(rb/r)) - backlash*180/(PI*rp);
+  90/z - invdeg(pressure_angle) + invdeg(acos(rb/r)) - backlash*90/(PI*rp);
 
 function solve_internal_radius(z,u,lo,hi,n) =
   n <= 0 ? (lo+hi)/2 :
@@ -89,8 +89,9 @@ module internal_ring_gear(z=zr,thickness=gear_thickness,outer_r=ring_outer_radiu
   color("steelblue")
   difference() {
     cylinder(h=thickness,r=outer_r,$fn=240);
-    linear_extrude(height=thickness+0.2,center=false)
-      polygon(points=ring_envelope_points(z,inner_tip,inner_root));
+    translate([0,0,-0.1])
+      linear_extrude(height=thickness+0.2,center=false)
+        polygon(points=ring_envelope_points(z,inner_tip,inner_root));
   }
 }
 
