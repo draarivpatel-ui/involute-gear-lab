@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>InvoluteGearLab — Planetary Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>InvoluteGearLab</h1>
+        <p>Offline exact-involute epicyclic planetary gear-ratio studio</p>
+      </div>
+      <output id="assemblyBadge" aria-live="polite">checking assembly…</output>
+    </header>
+
+    <section class="layout">
+      <aside class="panel" aria-label="Planetary controls">
+        <label>Operating mode
+          <select id="mode">
+            <option value="ring-fixed">Ring fixed: sun in, carrier out</option>
+            <option value="carrier-fixed">Carrier fixed: sun in, ring out</option>
+            <option value="sun-fixed">Sun fixed: ring in, carrier out</option>
+          </select>
+        </label>
+        <label>Input speed <span id="rpmReadout">12 rpm</span>
+          <input id="rpm" type="range" min="1" max="60" value="12" step="1">
+        </label>
+        <div class="buttons">
+          <button id="pause">Pause</button>
+          <button id="reset">Reset phase</button>
+        </div>
+
+        <h2>Exact ratios</h2>
+        <dl class="ratios">
+          <div><dt>Speed ratio</dt><dd id="speedRatio">—</dd></div>
+          <div><dt>Ideal torque ratio</dt><dd id="torqueRatio">—</dd></div>
+          <div><dt>Willis residual</dt><dd id="willisResidual">—</dd></div>
+          <div><dt>Contact ratio</dt><dd id="contactRatio">—</dd></div>
+        </dl>
+
+        <h2>Export</h2>
+        <label>Part
+          <select id="part">
+            <option value="sun">Sun gear</option>
+            <option value="planet">Planet gear</option>
+            <option value="ring">Internal ring gear</option>
+            <option value="carrier">3-pin planet carrier</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button id="exportStl">Download STL</button>
+          <button id="exportSvg">Download SVG</button>
+        </div>
+        <p class="note">No network, CDN, account, or runtime package is required. Generated files are deterministic CAD geometry, not claims about a physical print.</p>
+      </aside>
+
+      <section class="stage" aria-label="Animated planetary gear canvas">
+        <canvas id="studio" width="760" height="760"></canvas>
+      </section>
+    </section>
+
+    <section class="panel wide">
+      <h2>Assembly constraints</h2>
+      <p><strong>Z<sub>ring</sub> = Z<sub>sun</sub> + 2Z<sub>planet</sub></strong> and <strong>(Z<sub>sun</sub> + Z<sub>ring</sub>) mod N<sub>planets</sub> = 0</strong>. Default exact configuration: 12 + 2×12 = 36; (12 + 36) mod 3 = 0.</p>
+      <p>Willis relation: <strong>ω<sub>s</sub>Z<sub>s</sub> + ω<sub>r</sub>Z<sub>r</sub> = ω<sub>c</sub>(Z<sub>s</sub> + Z<sub>r</sub>)</strong>.</p>
+    </section>
+  </main>
+
+  <script src="../src/gear-core.js"></script>
+  <script src="../src/stl.js"></script>
+  <script src="../src/svg.js"></script>
+  <script src="geometry-view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

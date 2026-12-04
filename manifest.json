@@ -1,0 +1,137 @@
+{
+  "generator": "InvoluteGearLab bin/generate.js",
+  "deterministic": true,
+  "parameters": {
+    "sunTeeth": 12,
+    "planetTeeth": 12,
+    "ringTeeth": 36,
+    "planets": 3,
+    "module": 4,
+    "pressureAngleDeg": 20,
+    "profileShift": 0.35,
+    "backlash": 0.4,
+    "thickness": 8,
+    "carrierThickness": 6,
+    "pinRadius": 5,
+    "pinHeight": 18,
+    "carrierRadius": 58,
+    "ringOuterRadius": 86,
+    "bedLimitXY": 180,
+    "minWall": 2.4,
+    "minClearance": 0.35,
+    "flankSamples": 10,
+    "tipSamples": 4,
+    "rootSamples": 4
+  },
+  "assembly": {
+    "valid": true,
+    "errors": []
+  },
+  "designChecks": {
+    "assembly": {
+      "valid": true,
+      "errors": []
+    },
+    "baseCircle": {
+      "sunExpected": 22.552622898861802,
+      "sunActual": 22.552622898861802,
+      "error": 0
+    },
+    "contactRatio": 1.4203415535875847,
+    "contactRatioInternal": 2.21863647615687,
+    "undercutSun": {
+      "teeth": 12,
+      "profileShift": 0.35,
+      "theoreticalMinimum": 11.113221821536941,
+      "minimumWholeTeeth": 12,
+      "passes": true
+    },
+    "undercutPlanet": {
+      "teeth": 12,
+      "profileShift": 0.35,
+      "theoreticalMinimum": 11.113221821536941,
+      "minimumWholeTeeth": 12,
+      "passes": true
+    },
+    "clearance": {
+      "backlash": 0.4,
+      "minimum": 0.35,
+      "passes": true
+    },
+    "walls": {
+      "ringRadialWall": 9,
+      "carrierRimWall": 5,
+      "minimum": 2.4,
+      "passes": true
+    },
+    "bed": {
+      "ringWidth": 172,
+      "ringDepth": 172,
+      "sunWidth": 56,
+      "planetWidth": 56,
+      "carrierWidth": 116,
+      "limit": 180,
+      "passes": true
+    },
+    "valid": true
+  },
+  "files": {
+    "stl": [
+      "stl/sun_gear.stl",
+      "stl/planet_gear.stl",
+      "stl/internal_ring_gear.stl",
+      "stl/planet_carrier_3pin.stl"
+    ],
+    "svg": [
+      "svg/sun_gear.svg",
+      "svg/planet_gear.svg",
+      "svg/internal_ring_gear.svg"
+    ]
+  },
+  "meshReports": {
+    "sun_gear": {
+      "triangleCount": 1436,
+      "watertight": true,
+      "positiveVolume": true,
+      "signedVolume": 14905.366416,
+      "bboxSize": [
+        56,
+        56,
+        8
+      ]
+    },
+    "planet_gear": {
+      "triangleCount": 1436,
+      "watertight": true,
+      "positiveVolume": true,
+      "signedVolume": 14905.366416,
+      "bboxSize": [
+        56,
+        56,
+        8
+      ]
+    },
+    "internal_ring_gear": {
+      "triangleCount": 5760,
+      "watertight": true,
+      "positiveVolume": true,
+      "signedVolume": 54174.248737,
+      "bboxSize": [
+        172,
+        172,
+        8
+      ]
+    },
+    "planet_carrier_3pin": {
+      "triangleCount": 1776,
+      "watertight": true,
+      "positiveVolume": true,
+      "signedVolume": 67631.731908,
+      "bboxSize": [
+        116,
+        116,
+        18
+      ]
+    }
+  }
+}
