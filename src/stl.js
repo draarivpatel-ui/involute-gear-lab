@@ -46,6 +46,53 @@
     return pts;
   }
 
+  function extrudePolygonWithCenterHole(points, holeRadius, thickness, zOffset) {
+    const z0 = zOffset || 0;
+    const z1 = z0 + thickness;
+    const n = points.length;
+    const angles = [];
+    let previous = Math.atan2(points[0][1], points[0][0]);
+    angles.push(previous);
+    for (let i = 1; i < n; i++) {
+      let a = Math.atan2(points[i][1], points[i][0]);
+      while (a < previous) a += 2 * Math.PI;
+      angles.push(a);
+      previous = a;
+    }
+    const ib = [];
+    const ob = [];
+    const it = [];
+    const ot = [];
+    for (let i = 0; i < n; i++) {
+      const a = angles[i];
+      const co = Math.cos(a);
+      const si = Math.sin(a);
+      ib.push([holeRadius * co, holeRadius * si, z0]);
+      ob.push([points[i][0], points[i][1], z0]);
+      it.push([holeRadius * co, holeRadius * si, z1]);
+      ot.push([points[i][0], points[i][1], z1]);
+    }
+    const triangles = [];
+    function pushValid(a, b, c) {
+      const ab = vsub(b, a);
+      const ac = vsub(c, a);
+      const area2 = Math.hypot(ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]);
+      if (area2 > 1e-10) triangles.push(tri(a, b, c));
+    }
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      pushValid(it[i], ot[i], ot[j]);
+      pushValid(it[i], ot[j], it[j]);
+      pushValid(ib[i], ob[j], ob[i]);
+      pushValid(ib[i], ib[j], ob[j]);
+      pushValid(ob[i], ob[j], ot[j]);
+      pushValid(ob[i], ot[j], ot[i]);
+      pushValid(ib[i], it[i], it[j]);
+      pushValid(ib[i], it[j], ib[j]);
+    }
+    return triangles;
+  }
+
   function cylinder(radius, height, segments, center, zOffset) {
     const cx = center ? center[0] : 0;
     const cy = center ? center[1] : 0;
@@ -208,6 +255,7 @@
 
   return {
     extrudePolygon,
+    extrudePolygonWithCenterHole,
     circlePoints,
     cylinder,
     annularExtrusion,

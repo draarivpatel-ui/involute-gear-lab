@@ -14,13 +14,14 @@ function sha256(text) {
 
 test('SVG gear export is deterministic and contains no clock-dependent data', () => {
   const outline = gear.externalGearOutline({ teeth: p.sunTeeth });
-  const a = svg.gearSVG(outline, { title: 'Sun gear Z12 exact involute template' });
-  const b = svg.gearSVG(outline, { title: 'Sun gear Z12 exact involute template' });
+  const a = svg.gearSVG(outline, { title: 'Sun gear Z12 exact involute template', holeRadius: p.sunBoreRadius });
+  const b = svg.gearSVG(outline, { title: 'Sun gear Z12 exact involute template', holeRadius: p.sunBoreRadius });
   assert.equal(a, b);
   assert.match(a, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
   assert.match(a, /<path d="M/);
   assert.doesNotMatch(a, /20\d\d-\d\d-\d\d|Date|timestamp/i);
   assert.match(a, /width="66\.000mm"/);
+  assert.match(a, /<circle cx="33\.000" cy="33\.000" r="5\.400"/);
 });
 
 test('SVG path coordinates are fixed-precision millimetres', () => {

@@ -122,6 +122,8 @@ The default CAD parameters are:
 | Gear thickness | 8 mm |
 | Carrier plate thickness | 6 mm |
 | Pin radius | 5 mm |
+| Sun bore radius | 5.4 mm |
+| Planet bore radius | 5.4 mm |
 | Pin height | 18 mm |
 | Ring outer radius | 86 mm |
 | Ring outer diameter | 172 mm |
@@ -130,7 +132,7 @@ The default CAD parameters are:
 | Minimum design clearance target | 0.35 mm |
 | Minimum structural wall target | 2.4 mm |
 
-The ring radial wall is `9 mm`, and the carrier rim wall is `5 mm`; both are greater than the `2.4 mm` structural target. The largest part is the ring at `172 mm` across, within a `180 x 180 mm` bed.
+The ring radial wall is `9 mm`, and the carrier rim wall is `5 mm`; both are greater than the `2.4 mm` structural target. The largest part is the ring at `172 mm` across, within a `180 x 180 mm` bed. Planet bores are sized with `0.40 mm` radial clearance around the carrier pins, matching the tooth-backlash allowance.
 
 A standard unmodified 20° full-depth 12-tooth gear would be below the classical undercut limit. This parametric design uses a profile shift coefficient of `0.35`, reducing the theoretical limit to approximately `11.113` teeth. The automated test also verifies that the same 12-tooth geometry would fail the check if the profile shift were removed.
 

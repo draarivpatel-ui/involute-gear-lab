@@ -98,7 +98,9 @@ test('FDM clearance, structural walls, and 180 mm bed bounds pass', () => {
   const checks = gear.designChecks(p);
   assert.equal(checks.valid, true);
   assert.equal(checks.clearance.backlash, 0.4);
+  assert.ok(Math.abs(checks.clearance.pinFitRadial - 0.4) < EPS);
   assert.ok(checks.clearance.backlash >= 0.35);
+  assert.ok(checks.clearance.pinFitRadial >= 0.35);
   assert.ok(checks.walls.ringRadialWall >= 2.4);
   assert.ok(checks.walls.carrierRimWall >= 2.4);
   assert.ok(checks.bed.ringWidth <= 180);

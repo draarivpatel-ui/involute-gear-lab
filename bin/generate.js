@@ -37,8 +37,8 @@ function writeMesh(name, triangles) {
 const sunOutline = gear.externalGearOutline({ teeth: p.sunTeeth });
 const planetOutline = gear.externalGearOutline({ teeth: p.planetTeeth });
 
-const sunMesh = stl.extrudePolygon(sunOutline, p.thickness);
-const planetMesh = stl.extrudePolygon(planetOutline, p.thickness);
+const sunMesh = stl.extrudePolygonWithCenterHole(sunOutline, p.sunBoreRadius, p.thickness);
+const planetMesh = stl.extrudePolygonWithCenterHole(planetOutline, p.planetBoreRadius, p.thickness);
 const ringMesh = stl.annularExtrusion(
   angle => gear.internalRingRadiusAtAngle(p, angle),
   p.ringOuterRadius,
@@ -61,8 +61,8 @@ const reports = {
   planet_carrier_3pin: writeMesh('planet_carrier_3pin', carrierMesh)
 };
 
-fs.writeFileSync(path.join(svgDir, 'sun_gear.svg'), svg.gearSVG(sunOutline, { title: 'Sun gear Z12 exact involute template' }));
-fs.writeFileSync(path.join(svgDir, 'planet_gear.svg'), svg.gearSVG(planetOutline, { title: 'Planet gear Z12 exact involute template' }));
+fs.writeFileSync(path.join(svgDir, 'sun_gear.svg'), svg.gearSVG(sunOutline, { title: 'Sun gear Z12 exact involute template', holeRadius: p.sunBoreRadius }));
+fs.writeFileSync(path.join(svgDir, 'planet_gear.svg'), svg.gearSVG(planetOutline, { title: 'Planet gear Z12 exact involute template', holeRadius: p.planetBoreRadius }));
 fs.writeFileSync(
   path.join(svgDir, 'internal_ring_gear.svg'),
   svg.ringSVG(p.ringOuterRadius, angle => gear.internalRingRadiusAtAngle(p, angle), 720, { title: 'Internal ring gear Z36 template' })

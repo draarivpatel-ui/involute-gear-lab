@@ -13,6 +13,8 @@
     "thickness": 8,
     "carrierThickness": 6,
     "pinRadius": 5,
+    "sunBoreRadius": 5.4,
+    "planetBoreRadius": 5.4,
     "pinHeight": 18,
     "carrierRadius": 58,
     "ringOuterRadius": 86,
@@ -55,12 +57,15 @@
     },
     "clearance": {
       "backlash": 0.4,
+      "pinFitRadial": 0.40000000000000036,
       "minimum": 0.35,
       "passes": true
     },
     "walls": {
       "ringRadialWall": 9,
       "carrierRimWall": 5,
+      "sunRootLigament": 14.999999999999998,
+      "planetRootLigament": 14.999999999999998,
       "minimum": 2.4,
       "passes": true
     },
@@ -90,10 +95,10 @@
   },
   "meshReports": {
     "sun_gear": {
-      "triangleCount": 1436,
+      "triangleCount": 2880,
       "watertight": true,
       "positiveVolume": true,
-      "signedVolume": 14905.366416,
+      "signedVolume": 14189.703633,
       "bboxSize": [
         56,
         56,
@@ -101,10 +106,10 @@
       ]
     },
     "planet_gear": {
-      "triangleCount": 1436,
+      "triangleCount": 2880,
       "watertight": true,
       "positiveVolume": true,
-      "signedVolume": 14905.366416,
+      "signedVolume": 14189.703633,
       "bboxSize": [
         56,
         56,

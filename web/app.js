@@ -118,8 +118,8 @@
   }
 
   function meshForPart(part) {
-    if (part === 'sun') return stl.extrudePolygon(sunOutline, p.thickness);
-    if (part === 'planet') return stl.extrudePolygon(planetOutline, p.thickness);
+    if (part === 'sun') return stl.extrudePolygonWithCenterHole(sunOutline, p.sunBoreRadius, p.thickness);
+    if (part === 'planet') return stl.extrudePolygonWithCenterHole(planetOutline, p.planetBoreRadius, p.thickness);
     if (part === 'ring') return stl.annularExtrusion(a => core.internalRingRadiusAtAngle(p, a), p.ringOuterRadius, p.thickness, 720);
     return carrierMesh();
   }
@@ -148,8 +148,8 @@
   function exportSVG() {
     const part = partEl.value;
     let text;
-    if (part === 'sun') text = svglib.gearSVG(sunOutline, { title: 'Sun gear Z12 exact involute template' });
-    else if (part === 'planet') text = svglib.gearSVG(planetOutline, { title: 'Planet gear Z12 exact involute template' });
+    if (part === 'sun') text = svglib.gearSVG(sunOutline, { title: 'Sun gear Z12 exact involute template', holeRadius: p.sunBoreRadius });
+    else if (part === 'planet') text = svglib.gearSVG(planetOutline, { title: 'Planet gear Z12 exact involute template', holeRadius: p.planetBoreRadius });
     else if (part === 'ring') text = svglib.ringSVG(p.ringOuterRadius, a => core.internalRingRadiusAtAngle(p, a), 720, { title: 'Internal ring gear Z36 template' });
     else text = carrierSVG();
     downloadBlob(part + '_template.svg', new Blob([text], { type: 'image/svg+xml' }));

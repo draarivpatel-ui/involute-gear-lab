@@ -21,8 +21,8 @@ function carrierMesh() {
 
 function meshes() {
   return {
-    sun_gear: stl.extrudePolygon(gear.externalGearOutline({ teeth: p.sunTeeth }), p.thickness),
-    planet_gear: stl.extrudePolygon(gear.externalGearOutline({ teeth: p.planetTeeth }), p.thickness),
+    sun_gear: stl.extrudePolygonWithCenterHole(gear.externalGearOutline({ teeth: p.sunTeeth }), p.sunBoreRadius, p.thickness),
+    planet_gear: stl.extrudePolygonWithCenterHole(gear.externalGearOutline({ teeth: p.planetTeeth }), p.planetBoreRadius, p.thickness),
     internal_ring_gear: stl.annularExtrusion(a => gear.internalRingRadiusAtAngle(p, a), p.ringOuterRadius, p.thickness, 720),
     planet_carrier_3pin: carrierMesh()
   };

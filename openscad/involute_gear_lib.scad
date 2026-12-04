@@ -14,6 +14,8 @@ gear_thickness = 8;
 carrier_thickness = 6;
 carrier_radius = 58;
 pin_radius = 5;
+sun_bore_radius = 5.4;
+planet_bore_radius = 5.4;
 pin_height = 18;
 ring_outer_radius = 86;
 
@@ -42,7 +44,7 @@ function involute_flank_reverse(z,r0,r1,n) =
   [ for(i=[0:n-1]) let(j=n-1-i,r=r0+(r1-r0)*j/n) polar(r,involute_half_angle(r,z)) ];
 
 function involute_tooth_points(z,flank_n=10,tip_n=4) =
-  let(start=max(base_radius(z),root_radius(z)), root=root_radius(z), tip=tip_radius(z), rh=involute_half_angle(start,z))
+  let(start=max(base_radius(z),root_radius(z)), root=root_radius(z), tip=tip_radius(z), rh=min(180/z-0.001,involute_half_angle(start,z)+0.004*180/PI))
   concat(
     [polar(root,-rh)],
     involute_flank(z,start,tip,flank_n,-1),
@@ -51,14 +53,18 @@ function involute_tooth_points(z,flank_n=10,tip_n=4) =
     [polar(root,rh)]
   );
 
-module external_involute_gear(z,thickness=gear_thickness) {
+module external_involute_gear(z,thickness=gear_thickness,bore_radius=5.4) {
   color("gold")
-  union() {
-    cylinder(h=thickness,r=root_radius(z),$fn=160);
-    for(i=[0:z-1])
-      rotate([0,0,360*i/z])
-        linear_extrude(height=thickness)
-          polygon(points=involute_tooth_points(z));
+  difference() {
+    union() {
+      cylinder(h=thickness,r=root_radius(z),$fn=160);
+      for(i=[0:z-1])
+        rotate([0,0,360*i/z])
+          linear_extrude(height=thickness)
+            polygon(points=involute_tooth_points(z));
+    }
+    translate([0,0,-0.1])
+      cylinder(h=thickness+0.2,r=bore_radius,$fn=96);
   }
 }
 

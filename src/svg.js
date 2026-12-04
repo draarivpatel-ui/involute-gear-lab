@@ -35,10 +35,14 @@
     const h = maxY - minY + 2 * pad;
     const shifted = points.map(p => [p[0] - minX + pad, p[1] - minY + pad]);
     const title = escapeXml(o.title || 'Involute gear template');
+    const hole = o.holeRadius > 0
+      ? '  <circle cx="' + fmt(pad + (maxX - minX) / 2) + '" cy="' + fmt(pad + (maxY - minY) / 2) + '" r="' + fmt(o.holeRadius) + '" fill="none" stroke="#b00020" stroke-width="0.200"/>\n'
+      : '';
     return '<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="' + fmt(w) + 'mm" height="' + fmt(h) + 'mm" viewBox="0 0 ' + fmt(w) + ' ' + fmt(h) + '">\n' +
       '  <title>' + title + '</title>\n' +
       '  <desc>Deterministic parametric involute gear template; units are millimetres.</desc>\n' +
       '  <path d="' + polygonPath(shifted) + '" fill="none" stroke="#111111" stroke-width="0.200"/>\n' +
+      hole +
       '</svg>\n';
   }
 

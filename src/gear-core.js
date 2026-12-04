@@ -21,6 +21,8 @@
     thickness: 8,
     carrierThickness: 6,
     pinRadius: 5,
+    sunBoreRadius: 5.4,
+    planetBoreRadius: 5.4,
     pinHeight: 18,
     carrierRadius: 58,
     ringOuterRadius: 86,
@@ -119,7 +121,8 @@
       return toothHalfAngleAtRadius(r, z, p.module, p.pressureAngleDeg, p.backlash, p.profileShift);
     }
 
-    const rootHalf = halfAngle(start);
+    const baseHalf = halfAngle(start);
+    const rootHalf = Math.min(pitchAngle / 2 - 0.001, baseHalf + 0.004);
     const tipHalf = halfAngle(radii.tip);
     if (!(tipHalf > 0.002)) throw new Error('tip width is zero or negative; reduce addendum or backlash');
     if (!(rootHalf < pitchAngle / 2)) throw new Error('tooth roots overlap; invalid tooth count or backlash');
@@ -310,14 +313,17 @@
       undercutPlanet: undercutCheck(p.planetTeeth, p.pressureAngleDeg, p.profileShift),
       clearance: {
         backlash: p.backlash,
+        pinFitRadial: p.planetBoreRadius - p.pinRadius,
         minimum: p.minClearance,
-        passes: p.backlash >= p.minClearance
+        passes: p.backlash >= p.minClearance && p.planetBoreRadius - p.pinRadius >= p.minClearance
       },
       walls: {
         ringRadialWall,
         carrierRimWall,
+        sunRootLigament: sun.root - p.sunBoreRadius,
+        planetRootLigament: planet.root - p.planetBoreRadius,
         minimum: p.minWall,
-        passes: ringRadialWall >= p.minWall && carrierRimWall >= p.minWall && p.carrierThickness >= p.minWall
+        passes: ringRadialWall >= p.minWall && carrierRimWall >= p.minWall && p.carrierThickness >= p.minWall && sun.root - p.sunBoreRadius >= p.minWall && planet.root - p.planetBoreRadius >= p.minWall
       },
       bed: {
         ringWidth: 2 * ring.outer,

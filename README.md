@@ -28,7 +28,7 @@ Z_ring = Z_sun + 2 * Z_planet
 - `src/stl.js` — deterministic binary STL writer and mesh validator.
 - `src/svg.js` — deterministic SVG template writer.
 - `bin/generate.js` — generates committed STL/SVG artifacts and `manifest.json`.
-- `openscad/` — parametric OpenSCAD source for the sun gear, planet gear, internal ring gear, and three-pin carrier.
+- `openscad/` — parametric OpenSCAD source for the sun gear, planet gear, internal ring gear, three-pin carrier, and a non-printing assembly preview.
 - `web/index.html` — offline Canvas studio for all three planetary operating modes, with STL/SVG export.
 - `test/` — deterministic `node --test` suite.
 - `stl/` — generated watertight binary STL artifacts.
@@ -86,6 +86,7 @@ omega_p = omega_c - (Z_s / Z_p) * (omega_s - omega_c)
 - Ring outer diameter: `172 mm`, fitting within a `180 x 180 mm` bed.
 - Carrier diameter: `116 mm`.
 - Ring radial wall: `9 mm`; carrier rim wall: `5 mm`; both exceed `2.4 mm`.
+- Sun and planet center bores: `10.8 mm` diameter. The planet/pin radial fit clearance is `0.40 mm` against the `5 mm` pin radius.
 
 ## STL validation
 
