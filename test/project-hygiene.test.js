@@ -37,3 +37,9 @@ test('Instructables draft has no hardcoded machine paths or fabricated print cla
   assert.match(guide, /Honesty note/);
   assert.match(guide, /CAD\/CAM instructions only/);
 });
+
+test('web carrier export includes the center clearance bore', () => {
+  const app = fs.readFileSync(path.join(root, 'web', 'app.js'), 'utf8');
+  assert.ok(app.includes('stl.extrudePolygonWithCenterHole(stl.circlePoints(p.carrierRadius, 160), p.sunBoreRadius, p.carrierThickness, 0)'));
+  assert.ok(app.includes('p.sunBoreRadius.toFixed(3)'));
+});

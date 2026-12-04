@@ -108,7 +108,7 @@
   }
 
   function carrierMesh() {
-    const parts = [stl.cylinder(p.carrierRadius, p.carrierThickness, 160, [0, 0], 0)];
+    const parts = [stl.extrudePolygonWithCenterHole(stl.circlePoints(p.carrierRadius, 160), p.sunBoreRadius, p.carrierThickness, 0)];
     const d = core.planetCenterRadius(p);
     for (let i = 0; i < p.planets; i++) {
       const a = 2 * Math.PI * i / p.planets;
@@ -142,7 +142,8 @@
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="' + size.toFixed(3) + 'mm" height="' + size.toFixed(3) + 'mm" viewBox="0 0 ' + size.toFixed(3) + ' ' + size.toFixed(3) + '">\n' +
       '  <title>Three pin planet carrier template</title>\n' +
-      '  <circle cx="' + c.toFixed(3) + '" cy="' + c.toFixed(3) + '" r="' + p.carrierRadius.toFixed(3) + '" fill="none" stroke="#111111" stroke-width="0.2"/>\n' + pins + '</svg>\n';
+      '  <circle cx="' + c.toFixed(3) + '" cy="' + c.toFixed(3) + '" r="' + p.carrierRadius.toFixed(3) + '" fill="none" stroke="#111111" stroke-width="0.2"/>\n' +
+      '  <circle cx="' + c.toFixed(3) + '" cy="' + c.toFixed(3) + '" r="' + p.sunBoreRadius.toFixed(3) + '" fill="none" stroke="#b00020" stroke-width="0.2"/>\n' + pins + '</svg>\n';
   }
 
   function exportSVG() {
