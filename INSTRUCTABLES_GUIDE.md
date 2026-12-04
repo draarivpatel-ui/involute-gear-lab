@@ -134,7 +134,9 @@ The default CAD parameters are:
 
 The ring radial wall is `9 mm`, and the carrier rim wall is `5 mm`; both are greater than the `2.4 mm` structural target. The largest part is the ring at `172 mm` across, within a `180 x 180 mm` bed. Planet bores are sized with `0.40 mm` radial clearance around the carrier pins, matching the tooth-backlash allowance.
 
-A standard unmodified 20° full-depth 12-tooth gear would be below the classical undercut limit. This parametric design uses a profile shift coefficient of `0.35`, reducing the theoretical limit to approximately `11.113` teeth. The automated test also verifies that the same 12-tooth geometry would fail the check if the profile shift were removed.
+A standard unmodified 20° full-depth 12-tooth gear is below the classical cutter-undercut limit, and the software still reports that reference warning. This printed demonstrator nevertheless uses zero profile shift: positive profile shift thickens the sun and planet teeth while leaving the fixed planetary center distances inconsistent, producing rigid tooth overlap in the assembled pose. Additive manufacturing can reproduce the exact unshifted involute solid directly, so cutter undercut is informational here rather than a fabrication constraint.
+
+The carrier plate has a `10.8 mm` central clearance bore. A separate nominal `10 mm` shaft can therefore pass through the carrier and drive the sun while the carrier rotates independently with approximately `0.40 mm` radial clearance.
 
 ## 5. Contact ratio
 
@@ -180,10 +182,11 @@ The tests verify:
 5. the involute base-circle equation;
 6. the involute polar radius identity;
 7. contact ratio greater than `1.2`;
-8. the profile-shifted undercut check;
-9. clearance, wall thickness, and bed bounds;
-10. deterministic SVG output;
-11. watertight, positive-volume binary STL output.
+8. the informational cutter-undercut calculation without treating it as an FDM gate;
+9. zero assembled sun/planet and planet/ring XY interference with positive backlash clearance;
+10. clearance, wall thickness, and bed bounds;
+11. deterministic SVG output;
+12. watertight, positive-volume binary STL output.
 
 ## 8. Use the offline studio
 
@@ -207,7 +210,8 @@ If a reader chooses to fabricate the design, they should treat these as print-pr
 - confirm that the printer bed is at least 180 mm square;
 - preserve the designed backlash rather than scaling the parts;
 - print one sun, three planets, one ring, and one carrier;
-- inspect pin fit and tooth engagement before attempting powered operation;
+- supply a straight nominal `10 mm` shaft or dowel for the sun input if assembling the mechanism;
+- inspect pin fit, center-shaft fit, and tooth engagement before attempting powered operation;
 - use a manual demonstrator first rather than attaching a motor;
 - do not use the mechanism for load-bearing or safety-critical work.
 

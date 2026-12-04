@@ -82,11 +82,11 @@ omega_p = omega_c - (Z_s / Z_p) * (omega_s - omega_c)
 - External sun/planet contact ratio: approximately `1.42034`, exceeding `1.2`.
 - Internal planet/ring contact ratio: approximately `2.21864`, also exceeding `1.2`.
 - Internal ring flanks use the reversed-sign internal-involute half-angle relation and are inverted deterministically to form the polar tooth envelope.
-- Profile shift `x = 0.35` lowers the theoretical 20° undercut limit to about `11.113` teeth, so the 12-tooth sun and planet pass the design check.
+- The gears use zero profile shift so the sun/planet and planet/ring center distances remain mutually consistent in the printed planetary assembly. A classical 12-tooth cutter-undercut warning is still reported as reference information, but it is not an FDM manufacturability constraint because these exact involute solids are printed rather than gear-cut.
 - Ring outer diameter: `172 mm`, fitting within a `180 x 180 mm` bed.
 - Carrier diameter: `116 mm`.
 - Ring radial wall: `9 mm`; carrier rim wall: `5 mm`; both exceed `2.4 mm`.
-- Sun and planet center bores: `10.8 mm` diameter. The planet/pin radial fit clearance is `0.40 mm` against the `5 mm` pin radius.
+- Sun and planet center bores: `10.8 mm` diameter. The planet/pin radial fit clearance is `0.40 mm` against the `5 mm` pin radius. The carrier plate has a matching central clearance bore so a separate nominal `10 mm` sun shaft can pass through it and rotate independently.
 
 ## STL validation
 

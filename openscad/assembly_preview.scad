@@ -12,4 +12,5 @@ center_distance=pitch_radius(zs)+pitch_radius(zp);
 for(i=[0:nplanets-1])
   rotate([0,0,360*i/nplanets])
     translate([center_distance,0,carrier_thickness])
-      color("plum") external_involute_gear(zp,gear_thickness,planet_bore_radius);
+      rotate([0,0,180/zp])
+        color("plum") external_involute_gear(zp,gear_thickness,planet_bore_radius);

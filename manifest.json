@@ -8,7 +8,7 @@
     "planets": 3,
     "module": 4,
     "pressureAngleDeg": 20,
-    "profileShift": 0.35,
+    "profileShift": 0,
     "backlash": 0.4,
     "thickness": 8,
     "carrierThickness": 6,
@@ -43,17 +43,17 @@
     "contactRatioInternal": 2.21863647615687,
     "undercutSun": {
       "teeth": 12,
-      "profileShift": 0.35,
-      "theoreticalMinimum": 11.113221821536941,
-      "minimumWholeTeeth": 12,
-      "passes": true
+      "profileShift": 0,
+      "theoreticalMinimum": 17.09726434082606,
+      "minimumWholeTeeth": 18,
+      "passes": false
     },
     "undercutPlanet": {
       "teeth": 12,
-      "profileShift": 0.35,
-      "theoreticalMinimum": 11.113221821536941,
-      "minimumWholeTeeth": 12,
-      "passes": true
+      "profileShift": 0,
+      "theoreticalMinimum": 17.09726434082606,
+      "minimumWholeTeeth": 18,
+      "passes": false
     },
     "clearance": {
       "backlash": 0.4,
@@ -64,8 +64,8 @@
     "walls": {
       "ringRadialWall": 9,
       "carrierRimWall": 5,
-      "sunRootLigament": 14.999999999999998,
-      "planetRootLigament": 14.999999999999998,
+      "sunRootLigament": 13.6,
+      "planetRootLigament": 13.6,
       "minimum": 2.4,
       "passes": true
     },
@@ -98,7 +98,7 @@
       "triangleCount": 2880,
       "watertight": true,
       "positiveVolume": true,
-      "signedVolume": 14189.703633,
+      "signedVolume": 12790.271732,
       "bboxSize": [
         56,
         56,
@@ -109,7 +109,7 @@
       "triangleCount": 2880,
       "watertight": true,
       "positiveVolume": true,
-      "signedVolume": 14189.703633,
+      "signedVolume": 12790.271732,
       "bboxSize": [
         56,
         56,
@@ -128,10 +128,10 @@
       ]
     },
     "planet_carrier_3pin": {
-      "triangleCount": 1776,
+      "triangleCount": 2420,
       "watertight": true,
       "positiveVolume": true,
-      "signedVolume": 67631.731908,
+      "signedVolume": 67082.220118,
       "bboxSize": [
         116,
         116,

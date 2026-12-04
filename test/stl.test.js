@@ -10,7 +10,7 @@ const stl = require('../src/stl.js');
 const p = gear.params();
 
 function carrierMesh() {
-  const parts = [stl.cylinder(p.carrierRadius, p.carrierThickness, 160, [0, 0], 0)];
+  const parts = [stl.extrudePolygonWithCenterHole(stl.circlePoints(p.carrierRadius, 160), p.sunBoreRadius, p.carrierThickness, 0)];
   const d = gear.planetCenterRadius(p);
   for (let i = 0; i < p.planets; i++) {
     const a = 2 * Math.PI * i / p.planets;
@@ -71,5 +71,5 @@ test('carrier contains exactly three pin centers at the exact planet center dist
   const mesh = carrierMesh();
   const report = stl.analyzeSTL(stl.binarySTL(mesh, 'carrier'));
   assert.equal(report.bbox.size[2], p.pinHeight);
-  assert.equal(report.triangleCount, 1776);
+  assert.equal(report.triangleCount, 2420);
 });

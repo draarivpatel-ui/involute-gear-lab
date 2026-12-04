@@ -64,7 +64,7 @@ test('involute construction satisfies the exact polar radius relation', () => {
   assert.equal(gear.involuteFunction(20 * gear.DEG), Math.tan(20 * gear.DEG) - 20 * gear.DEG);
 });
 
-test('external gear outline is deterministic and uses exact profile-shifted involute thickness', () => {
+test('external gear outline is deterministic and uses exact involute thickness', () => {
   const a = gear.externalGearOutline({ teeth: p.sunTeeth });
   const b = gear.externalGearOutline({ teeth: p.sunTeeth });
   assert.deepEqual(a, b);
@@ -77,7 +77,7 @@ test('external gear outline is deterministic and uses exact profile-shifted invo
   assert.ok(Math.abs(half - expected) < EPS);
 });
 
-test('contact ratio exceeds 1.2 and undercut check passes with profile shift', () => {
+test('contact ratio exceeds 1.2 and cutter undercut is informational for FDM', () => {
   const cr = gear.contactRatioExternal(p.sunTeeth, p.planetTeeth, p.module, p.pressureAngleDeg);
   assert.ok(cr > 1.2, 'contact ratio ' + cr);
   assert.ok(Math.abs(cr - 1.4203415535875847) < 1e-12);
@@ -85,13 +85,14 @@ test('contact ratio exceeds 1.2 and undercut check passes with profile shift', (
   assert.ok(cri > 1.2, 'internal contact ratio ' + cri);
   assert.ok(Math.abs(cri - 2.21863647615687) < 1e-12);
 
-  const shifted = gear.undercutCheck(12, 20, 0.35);
-  assert.equal(shifted.passes, true);
-  assert.equal(shifted.minimumWholeTeeth, 12);
-
+  assert.equal(p.profileShift, 0);
   const unshifted = gear.undercutCheck(12, 20, 0);
   assert.equal(unshifted.passes, false);
   assert.equal(unshifted.minimumWholeTeeth, 18);
+
+  const shifted = gear.undercutCheck(12, 20, 0.35);
+  assert.equal(shifted.passes, true);
+  assert.equal(shifted.minimumWholeTeeth, 12);
 });
 
 test('FDM clearance, structural walls, and 180 mm bed bounds pass', () => {

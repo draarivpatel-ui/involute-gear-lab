@@ -47,7 +47,7 @@ const ringMesh = stl.annularExtrusion(
 );
 
 const centerRadius = gear.planetCenterRadius(p);
-const carrierParts = [stl.cylinder(p.carrierRadius, p.carrierThickness, 160, [0, 0], 0)];
+const carrierParts = [stl.extrudePolygonWithCenterHole(stl.circlePoints(p.carrierRadius, 160), p.sunBoreRadius, p.carrierThickness, 0)];
 for (let i = 0; i < p.planets; i++) {
   const a = 2 * Math.PI * i / p.planets;
   carrierParts.push(stl.cylinder(p.pinRadius, p.pinHeight, 96, [centerRadius * Math.cos(a), centerRadius * Math.sin(a)], 0));

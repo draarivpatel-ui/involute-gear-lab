@@ -8,7 +8,7 @@ zr = 36;
 nplanets = 3;
 gear_module = 4;
 pressure_angle = 20;
-profile_shift = 0.35;
+profile_shift = 0;
 backlash = 0.40;
 gear_thickness = 8;
 carrier_thickness = 6;
@@ -104,12 +104,16 @@ module internal_ring_gear(z=zr,thickness=gear_thickness,outer_r=ring_outer_radiu
 module planet_carrier_3pin(zs_=zs,zp_=zp,n=nplanets) {
   center_distance=pitch_radius(zs_)+pitch_radius(zp_);
   color("seagreen")
-  union() {
-    cylinder(h=carrier_thickness,r=carrier_radius,$fn=180);
-    for(i=[0:n-1])
-      rotate([0,0,360*i/n])
-        translate([center_distance,0,0])
-          cylinder(h=pin_height,r=pin_radius,$fn=96);
+  difference() {
+    union() {
+      cylinder(h=carrier_thickness,r=carrier_radius,$fn=180);
+      for(i=[0:n-1])
+        rotate([0,0,360*i/n])
+          translate([center_distance,0,0])
+            cylinder(h=pin_height,r=pin_radius,$fn=96);
+    }
+    translate([0,0,-0.1])
+      cylinder(h=carrier_thickness+0.2,r=sun_bore_radius,$fn=96);
   }
 }
 
